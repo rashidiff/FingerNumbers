@@ -8,6 +8,8 @@ on:
 jobs:
   tests:
     runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: .
     strategy:
       fail-fast: false
       matrix:
@@ -25,4 +27,4 @@ jobs:
       - name: Compile Python sources
         run: python -m compileall -q main.py src tests
       - name: Run unit tests
-        run: pytest -q
+        run: python -m pytest -q
